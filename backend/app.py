@@ -7,7 +7,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b"Hello from Effective Mobile!")
 
-if __name__ == '__main__':
-    server = HTTPServer(('0.0.0.0', 8080), Handler)
-    print("Server started on port 8080")
-    server.serve_forever()
+# Запускаем сервер сразу, так как в Dockerfile используется CMD ["python", "app.py"]
+server = HTTPServer(('0.0.0.0', 8080), Handler)
+print("Server started on port 8080")
+server.serve_forever()
