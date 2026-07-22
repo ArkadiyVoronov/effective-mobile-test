@@ -41,3 +41,19 @@ Execute:
 ```bash
    docker compose down
 ```
+
+## Technical Validation
+
+To ensure the solution meets all requirements and best practices, an automated test suite (`test.sh`) is included. It verifies:
+
+1.  **Project Structure**: Presence of all required files and best-practice ignores (`.gitignore`, `.dockerignore`).
+2.  **Functionality**: Correct HTTP response via Nginx reverse proxy.
+3.  **Security**: 
+    *   Backend port (8080) is NOT exposed to the host.
+    *   Application runs as a non-root user (`appuser`).
+4.  **Configuration Validity**: Nginx configuration passes the `nginx -t` syntax check.
+
+Run the validation:
+```bash
+chmod +x test.sh
+./test.sh
